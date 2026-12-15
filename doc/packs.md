@@ -22,15 +22,20 @@ The opening reserves its key before it gives anything: it is added with no copie
 recorded. Of two requests that open the same key at the same moment, only the one whose addition wrote draws the
 opening; the other returns the winner's opening, always complete — or is refused, when the winner came from another
 client seed. When the winner has not given its copies yet, or stopped before, the other gives them under the same keys,
-which give each copy once, so that the opening it returns names copies that exist. The same pending opening and client seed opened again return the opening they made, and give the copies of one
-whose giving was interrupted; a key that opened another pack, or for another member, or from another seed or client
-seed, is refused.
+which give each copy once, so that the opening it returns names copies that exist. The same pending opening and client
+seed opened again return the opening they made, and give the copies of one whose giving was interrupted; a key that
+opened another pack, or for another member, or from another seed or client seed, is refused.
 
 The draw is the one both seeds and the key give: `Xoshiro256StarStar` seeded by the HMAC-SHA256, under the seed, of
 the client seed, a line feed and the key. The site's seed is fixed before the member's client seed is known, and the
 member chooses theirs without knowing the site's: the site cannot keep only the seeds whose draw suits it, and the
 member cannot try seeds until one gives a legendary. A client seed the site chooses for the member gives no such
 guarantee.
+
+## Foil copies
+
+A pack with a foil chance draws, for each copy, whether it is foil, from the same seeds in a stream of its own: see
+[Levels and foil copies](levels-and-foil.md). `foils(opening)` replays it.
 
 ## Checking a draw
 

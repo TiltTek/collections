@@ -1,6 +1,6 @@
 {
     "name": "tilttek/collections",
-    "description": "Collectible items for gamification: items with a rarity, sets worth a reward once complete, copies and doubles per member, the item of the day on a computed calendar, packs drawn by rarity with published odds and verifiable seeds, moves between members for trades, and the export and erasure of a member",
+    "description": "Items for members to collect, such as cards, dice or figurines: rarities, sets worth a reward, the item of the day, and packs whose odds are published.",
     "license": "MIT",
     "type": "library",
     "keywords": [
@@ -24,10 +24,12 @@
         "ext-sodium": "*",
         "phil/resource": "^0.1@dev",
         "psr/clock": "^1.0",
-        "tilttek/activity": "^0.1@dev"
+        "tilttek/activity": "^0.1@dev",
+        "tilttek/sets": "^0.3@dev"
     },
     "require-dev": {
-        "phpunit/phpunit": "^13.4"
+        "phpunit/phpunit": "^13.4",
+        "psr/event-dispatcher": "^1.0"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,

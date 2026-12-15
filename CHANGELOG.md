@@ -1,8 +1,35 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `tilttek/collections` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.3.0-alpha - 2026-12-15
+
+### Changed
+
+- `Store\CopyStore::consume()` and `Store\CompletionStore` keeping the foil set apart: a store written for 0.2
+  implements `consume()` and keeps a completion per set, member and foil or not.
+- `tilttek/sets` is now required, for the sets redone at levels.
+
+### Added
+
+- Sets redone at levels (SX14, v1-134, cl-v1-119): `SetLevel`, `ItemSet::$levels` and `$version`, five levels at
+  most; `Level\SetLevels` defines them in `tilttek/sets` under `collections.<code>`, tells each level by its
+  `TierReached` with its rewards, and redoes a set by giving up one copy of every item, the member's decision;
+  `Collections::consume()`.
+- Foil copies (SX13, v1-134): `Copy::$foil`, `grant(..., foil: true)`; `Pack::$foilChance` in ten-thousandths, drawn
+  from the opening's seeds in a stream of its own, so that the items drawn never change, `Packs::foilChance()` and
+  `Packs::foils()`; the foil set completed once apart, `SetCompletion::$foil`, `ItemSet::$foilRewards`,
+  `SetCompleted::rewards()`; `Holding::$foils` and `SetProgress::$foilCompletedOnce` in the album.
+- The loot of the activity (HD19): `Loot\LootRule`, a published chance per verb pattern in ten-thousandths;
+  `Loot\ActivityLoot`, capped per member and day, its draw seeded by the HMAC-SHA256 of the activity's key under a
+  salt whose commitment the site publishes, `verify()`; `Loot\LootDrop`, `Loot\LootStore`,
+  `Loot\InMemoryLootStore`, `Loot\LootProjection`; `Source::Loot`; `MemberData` exports and erases the drops,
+  `Erasure::$drops`.
+- `CatalogReader` reads `levels`, `foil_rewards` and `version` of a set and `foil_chance` of a pack.
 
 ## 0.2.0-alpha - 2026-11-14
 
@@ -12,8 +39,8 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
   0.1 implements it.
 - `Packs::open()` reserves the key, by adding the opening with no copies, before it gives any copy: an opening that
   loses the race for its key to another at the same moment returns the winner's opening only complete — giving, under
-  the same keys, the copies the winner had not given yet — or is refused when the winner came from another client seed. The same opening opened again gives the copies of one whose
-  giving was interrupted.
+  the same keys, the copies the winner had not given yet — or is refused when the winner came from another client seed.
+  The same opening opened again gives the copies of one whose giving was interrupted.
 
 ### Added
 
