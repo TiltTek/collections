@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=095cd822403a09e9ea4c3f0cf4fbdfae910de9f473bee8375faec8af1795e4c0 -->
+<!-- phil-dev source-sha256=f9515d912b51b663f3e1e739a165e7bea7dc0ac0c9091bdb6bf9a57090440aae -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,21 @@
 Tous les changements notables de `tilttek/collections` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2026-12-22
+
+### Sécurité
+
+- Un exemplaire ne porte plus la clé sous laquelle il a été donné, et son identifiant est tiré au hasard
+  (`Copy::newId()`) au lieu de dériver de cette clé : le membre qui reçoit un exemplaire dans un échange, et son export,
+  ne permettent plus de retrouver qui l'avait d'abord. La clé est gardée à part avec le membre à qui elle a donné
+  l'exemplaire, exportée pour lui seul (`claims`) et effacée avec lui.
+
+### Modifié
+
+- `Copy::$key` et `Copy::idFor()` sont retirés. `Store\CopyStore` : `add($copy, $key)`, `takeBack($key, $member)`,
+  `given($key)` et `claimsOf($member)` ; `eraseOwner()` efface aussi les clés des exemplaires que le membre a échangés.
+- `Collections::grant()` accepte l'identifiant de l'exemplaire, tiré d'avance.
 
 ## 0.3.0-alpha - 2026-12-15
 
