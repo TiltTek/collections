@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=ba693696597c37ab1289a35e98278806cb58432eb3d7caed63e76cb4ec42a641 -->
+<!-- phil-dev source-sha256=cff5546b3e2899c87b00324bd30922b1ab59103693c7505610ab34fd6ab8e18b -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,12 @@
 Tous les changements notables de `tilttek/collections` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.2-alpha - 2026-12-29
+
+### Modifié
+
+- Exige `tilttek/sets` 0.4, la version mineure qui sort avec lui, et aucune plus ancienne.
 
 ## 0.4.1-alpha - 2026-12-26
 
