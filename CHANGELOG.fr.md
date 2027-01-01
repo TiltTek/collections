@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=cff5546b3e2899c87b00324bd30922b1ab59103693c7505610ab34fd6ab8e18b -->
+<!-- phil-dev source-sha256=bcc35c78c465b0cecd653710c3816e4f2743b1a63f63e5143b15789107e2a3b2 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `tilttek/collections` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.0-alpha - 2027-01-01
+
+### Ajouté
+
+- `Collections::composition()`, `SetComposition` et `Collections::grantComposition()` : ce qu'un ensemble contient à sa
+  vente, gardé avec la commande et remis plus tard, quoi que l'ensemble contienne depuis. `grantSet()`, appelée de nouveau
+  sous la même clé une fois l'ensemble agrandi, remettait aussi le nouvel objet.
+
+### Modifié
+
+- Accepte `tilttek/activity` 0.2, la version mineure qu'ouvre sa branche principale, ainsi que 0.1.
 
 ## 0.4.2-alpha - 2026-12-29
 
